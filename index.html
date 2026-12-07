@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plannr - Agenda de Eventos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <aside class="lateral">
+        <h1 class="marca">PLANNR<span>.</span></h1>
+
+        <button type="button" class="botao" id="botaoNovo">+ Criar evento</button>
+
+        <nav class="menu" aria-label="Filtrar por situação">
+            <button type="button" class="ativo" data-situacao="todos">Todos <b id="qtdTodos">0</b></button>
+            <button type="button" data-situacao="proximos">Próximos <b id="qtdProximos">0</b></button>
+            <button type="button" data-situacao="atrasados">Atrasados <b id="qtdAtrasados">0</b></button>
+            <button type="button" data-situacao="realizados">Realizados <b id="qtdRealizados">0</b></button>
+        </nav>
+
+        <div class="progresso">
+            <p>Concluídos: <strong id="percentual">0%</strong></p>
+            <progress id="barra" value="0" max="100"></progress>
+        </div>
+
+        <footer>
+            <p>Projeto acadêmico - Desenvolvimento Web</p>
+        </footer>
+    </aside>
+
+    <main>
+        <section class="destaque">
+            <div>
+                <p class="rotulo">PRÓXIMO EVENTO</p>
+                <h2 id="destaqueNome"></h2>
+                <p id="destaqueInfo"></p>
+            </div>
+            <div class="contagem">
+                <strong id="destaqueDias">--</strong>
+                <span id="destaqueTexto">dias</span>
+            </div>
+        </section>
+
+        <div class="barra-busca">
+            <input type="search" id="busca" placeholder="Buscar por nome ou descrição" aria-label="Buscar">
+            <select id="filtroCategoria" aria-label="Categoria">
+                <option value="Todas">Todas as categorias</option>
+                <option>Curso</option>
+                <option>Workshop</option>
+                <option>Palestra</option>
+                <option>Outro</option>
+            </select>
+        </div>
+
+        <div id="listaEventos"></div>
+        <p id="avisoVazio" class="vazio" hidden>Nenhum evento por aqui.</p>
+    </main>
+
+    <dialog id="janela">
+        <form id="formEvento">
+            <h2 id="tituloJanela">Criar evento</h2>
+
+            <label for="nome">Nome do evento</label>
+            <input type="text" id="nome" maxlength="80" required>
+
+            <label for="categoria">Categoria</label>
+            <select id="categoria" required>
+                <option value="">Selecione</option>
+                <option>Curso</option>
+                <option>Workshop</option>
+                <option>Palestra</option>
+                <option>Outro</option>
+            </select>
+
+            <label for="data">Data</label>
+            <input type="date" id="data" required>
+
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" rows="3" required></textarea>
+
+            <div class="botoes-janela">
+                <button type="button" class="botao secundario" id="botaoCancelar">Cancelar</button>
+                <button type="submit" class="botao">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+</body>
+</html>
